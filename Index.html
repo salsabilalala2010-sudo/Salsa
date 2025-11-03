@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Membuat Cake 🍰</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #ffe4e1, #fff);
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      color: #ff69b4;
+      margin-top: 30px;
+    }
+
+    #game-container {
+      margin: 40px auto;
+      width: 300px;
+      background: #fff;
+      border: 2px solid #ffb6c1;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+    }
+
+    .ingredient-btn {
+      background-color: #ffb6c1;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .ingredient-btn:hover {
+      background-color: #ff69b4;
+      color: white;
+    }
+
+    #cake-image {
+      width: 100%;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+
+    #status {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    #bake-btn {
+      background-color: #ffa07a;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      margin-top: 15px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #bake-btn:disabled {
+      background-color: #ddd;
+      cursor: not-allowed;
+    }
+
+    #restart-btn {
+      background-color: #87cefa;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      margin-top: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍰 Game Membuat Cake 🍰</h1>
+  <div id="game-container">
+    <p>Tambahkan semua bahan untuk membuat cake!</p>
+
+    <button class="ingredient-btn" onclick="addIngredient('Tepung')">+ Tepung</button>
+    <button class="ingredient-btn" onclick="addIngredient('Telur')">+ Telur</button>
+    <button class="ingredient-btn" onclick="addIngredient('Gula')">+ Gula</button>
+    <button class="ingredient-btn" onclick="addIngredient('Topping')">+ Topping</button>
+
+    <img id="cake-image" src="https://cdn-icons-png.flaticon.com/512/5522/5522319.png" alt="Cake">
+
+    <p id="status">Bahan ditambahkan: 0 / 4</p>
+
+    <button id="bake-btn" onclick="bakeCake()" disabled>🍳 Panggang Cake</button>
+    <button id="restart-btn" onclick="restartGame()">🔁 Main Lagi</button>
+  </div>
+
+  <script>
+    const totalIngredients = 4;
+    let addedIngredients = 0;
+    let ingredients = [];
+
+    function addIngredient(name) {
+      if (ingredients.includes(name)) {
+        alert(name + " sudah ditambahkan!");
+        return;
+      }
+
+      ingredients.push(name);
+      addedIngredients++;
+      document.getElementById("status").innerText =
+        "Bahan ditambahkan: " + addedIngredients + " / " + totalIngredients;
+
+      if (addedIngredients === totalIngredients) {
+        document.getElementById("bake-btn").disabled = false;
+        document.getElementById("status").innerText = "Semua bahan siap! Ayo panggang!";
+      }
+    }
+
+    function bakeCake() {
+      document.getElementById("status").innerText = "Memanggang cake... 🔥";
+      document.getElementById("bake-btn").disabled = true;
+
+      setTimeout(() => {
+        document.getElementById("cake-image").src =
+          "https://cdn-icons-png.flaticon.com/512/1998/1998618.png";
+        document.getElementById("status").innerText = "Cake selesai dipanggang! 🎉";
+        document.getElementById("restart-btn").style.display = "inline-block";
+      }, 2000);
+    }
+
+    function restartGame() {
+      addedIngredients = 0;
+      ingredients = [];
+      document.getElementById("cake-image").src =
+        "https://cdn-icons-png.flaticon.com/512/5522/5522319.png";
+      document.getElementById("status").innerText = "Bahan ditambahkan: 0 / 4";
+      document.getElementById("bake-btn").disabled = true;
+      document.getElementById("restart-btn").style.display = "none";
+    }
+  </script>
+</body>
+</html>
